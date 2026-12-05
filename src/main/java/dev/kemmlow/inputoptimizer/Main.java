@@ -14,7 +14,7 @@ public class Main implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config.load();
-        OptOutPayload.register();
+        // OptOutPayload.register(); // disabled: this channel is visible to servers
         LOGGER.info("[Input Optimizer] Loaded.");
     }
 
