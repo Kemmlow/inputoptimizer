@@ -22,7 +22,18 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build 2>&1 | tee /tmp/build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: surface errors
+        if: failure()
+        run: |
+          python3 - <<'EOF'
+          import re
+          lines=open('/tmp/build.log',errors='replace').read().splitlines()
+          for l in lines:
+              if re.search(r'(error:|FAILURE:|What went wrong|Caused by|Could not|not found|Unresolved)',l):
+                  print("::error::"+l.strip()[:900])
+          print("::error::TAIL: "+ " | ".join(x.strip() for x in lines[-25:])[:1800])
+          EOF
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
