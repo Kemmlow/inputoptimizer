@@ -31,7 +31,7 @@ public class MixinInputDrain {
             ((MixinKeyboardHandlerInvoker) client.keyboardHandler).invokeKeyPress(
                 client.getWindow().handle(),
                 kEvent.action,
-                new KeyEvent(scancode, keycode, kEvent.modifiers)
+                new KeyEvent(scancode, keycode, kEvent.modifiers, false)
             );
             RawInputManager.markKeyConsumed(scancode);
         }
