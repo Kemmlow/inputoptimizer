@@ -88,4 +88,3 @@ publishing {
 		// retrieving dependencies.
 	}
 }
-apply from: "gradle/ci-diagnostics.gradle"
